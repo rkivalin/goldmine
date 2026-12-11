@@ -1,57 +1,43 @@
 # Maintainer: Roman Kivalin <roman@shl.dev>
 # Pins and hashes mirror ../sources (Debian side); bump both together.
 pkgname=haproxy-quictls
-pkgver=3.4.7
+pkgver=3.4.9
 pkgrel=1
-_quictls_commit=c45abed8dc4034711ee2e117573e77f8257e8f1f
-pkgdesc='HAProxy with QUIC/HTTP3 via QuicTLS, Lua scripting, Prometheus metrics'
+_openssl_ver=3.5.10
+pkgdesc='HAProxy with QUIC/HTTP3 and ML-KEM key exchange via a static OpenSSL 3.5, Lua scripting, Prometheus metrics'
 arch=('x86_64' 'aarch64')
 url='https://www.haproxy.org/'
 license=('GPL-2.0-or-later' 'LGPL-2.1-or-later' 'Apache-2.0')
 depends=('glibc' 'lua' 'pcre2')
-makedepends=('cmake')
+makedepends=('perl')
 provides=('haproxy')
 conflicts=('haproxy')
 backup=('etc/default/haproxy')
 source=(
   "https://www.haproxy.org/download/${pkgver%.*}/src/haproxy-$pkgver.tar.gz"
-  "quictls-$_quictls_commit.tar.gz::https://github.com/quictls/quictls/archive/$_quictls_commit.tar.gz"
+  "https://github.com/openssl/openssl/releases/download/openssl-$_openssl_ver/openssl-$_openssl_ver.tar.gz"
   'haproxy.service'
   'haproxy.default'
   'haproxy.sysusers'
-  'quictls-zero-bio-write.patch'
 )
 sha256sums=(
-  'ccfd342f3724c2cd659574044d788f44e20b212467c6bd5edbbfc517a2775dca'
-  '603ba27e39ea489b09cb0a7fbfc7e8ebe5b17a6cd40b9a66697f074acc0835e4'
+  '896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320'
+  '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03'
   '0ba7882a58dee058364ef2e81daddea88ed84a0bc257af1601707cf6de50dd0d'
   'de0f389ee7b49b2db61a7e648851930a5a093e052e12564c54efa8d15c0537d9'
   'f65d9c9799d202657d381bef89236f60d8710db41ee7e9c887f73b56d2a3eb88'
-  'f3552b51c2748b56bfe21cf547ff6d0b01c1b48bdbf3d37159243dbc7ad4ea75'
 )
 
-prepare() {
-  # Patch paths carry the Debian component prefix quictls/, hence -p2
-  patch -d "quictls-$_quictls_commit" -Np2 -i "$srcdir/quictls-zero-bio-write.patch"
-}
-
 build() {
-  # QuicTLS, static; cmake install is broken upstream, stage by hand.
-  cd "$srcdir/quictls-$_quictls_commit"
-  cmake -B build \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_FLAGS="$CFLAGS -ffile-prefix-map=$srcdir=." \
-    -DOPENSSL_NO_SHARED=ON \
-    -DOPENSSL_NO_APPS=ON \
-    -DOPENSSL_NO_TESTS=ON \
-    -DOPENSSL_NO_DOC=ON
-  cmake --build build
-
-  local quictls="$srcdir/quictls-install"
-  mkdir -p "$quictls/lib" "$quictls/include"
-  cp build/libcrypto.a build/libssl.a "$quictls/lib/"
-  cp -r include/openssl "$quictls/include/"
-  cp build/include/openssl/*.h "$quictls/include/openssl/"
+  # OpenSSL: static libraries only, built in place; HAProxy links against
+  # the build tree. Nothing of it is installed, so no --prefix: the default
+  # leaves the compiled-in OPENSSLDIR at /usr/local/ssl, where the QuicTLS
+  # builds had it and clear of the system's openssl.cnf, which is written
+  # for another OpenSSL. Configure takes CFLAGS from the environment.
+  local openssl="$srcdir/openssl-$_openssl_ver"
+  cd "$openssl"
+  ./Configure no-shared no-apps no-tests no-docs
+  make build_libs
 
   cd "$srcdir/haproxy-$pkgver"
   make \
@@ -64,8 +50,8 @@ build() {
     LUA_LIB_NAME=lua \
     USE_QUIC=1 \
     USE_OPENSSL=1 \
-    SSL_INC="$quictls/include" \
-    SSL_LIB="$quictls/lib" \
+    SSL_INC="$openssl/include" \
+    SSL_LIB="$openssl" \
     USE_PROMEX=1
 }
 

@@ -2,9 +2,9 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: haproxy
 Upstream-Contact: Willy Tarreau <w@1wt.eu>
 Source: https://www.haproxy.org/download/3.4/src/
-Comment: quictls/ is https://github.com/quictls/quictls, shipped as the
- orig-quictls component tarball and linked statically. HAProxy's LICENSE
- grants an exception for linking with OpenSSL-derived code.
+Comment: openssl/ is https://github.com/openssl/openssl, shipped as the
+ orig-openssl component tarball and linked statically. HAProxy's LICENSE
+ grants an exception for linking with OpenSSL.
 
 Files: *
 Copyright: 2000-2026 Willy Tarreau <w@1wt.eu> and HAProxy contributors
@@ -14,9 +14,8 @@ Files: include/*
 Copyright: 2000-2026 Willy Tarreau <w@1wt.eu> and HAProxy contributors
 License: LGPL-2.1+
 
-Files: quictls/*
-Copyright: 1998-2026 The OpenSSL Project Authors
- 2024-2026 The QuicTLS Project Authors
+Files: openssl/*
+Copyright: 1995-2026 The OpenSSL Project Authors
 License: Apache-2.0
 
 Files: debian/*

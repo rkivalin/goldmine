@@ -4,9 +4,9 @@ Priority: optional
 Maintainer: Roman Kivalin <roman@shl.dev>
 Build-Depends:
  debhelper-compat (= 13),
- cmake,
  liblua5.4-dev,
  libpcre2-dev,
+ perl,
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
 Homepage: https://www.haproxy.org/
@@ -17,7 +17,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends}
 Provides: haproxy (= ${binary:Version})
 Conflicts: haproxy
 Replaces: haproxy
-Description: HAProxy with QUIC/HTTP3 via QuicTLS (custom build)
- High-performance TCP/HTTP load balancer built with QUIC/HTTP3 support
- via a statically linked QuicTLS, Lua 5.4 scripting, PCRE2 and
- Prometheus metrics.
+Description: HAProxy with QUIC/HTTP3 via a static OpenSSL 3.5 (custom build)
+ High-performance TCP/HTTP load balancer built with QUIC/HTTP3 support and
+ post-quantum (ML-KEM hybrid) key exchange via a statically linked
+ OpenSSL 3.5, Lua 5.4 scripting, PCRE2 and Prometheus metrics. The package
+ name predates the move from QuicTLS to OpenSSL.

@@ -6,7 +6,7 @@ Package recipes for the `goldmine` Arch and Debian repositories.
 
 | package | | Arch | Debian |
 |---|---|:-:|:-:|
-| `haproxy-quictls` | HAProxy with QUIC/HTTP3 via a statically linked QuicTLS, Lua scripting, PCRE2 and Prometheus metrics, with a hardened systemd unit | x | x |
+| `haproxy-quictls` | HAProxy with QUIC/HTTP3 and post-quantum (ML-KEM hybrid) key exchange via a statically linked OpenSSL 3.5, Lua scripting, PCRE2 and Prometheus metrics, with a hardened systemd unit. The name predates the move from QuicTLS to OpenSSL | x | x |
 | `ferrometer` | Lightweight telemetry collector: system metrics to OTLP, systemd journal to Loki | x | x |
 | `certforge` | ACME certificate manager with DANE and systemd integration | x | x |
 | `komodo-periphery` | Periphery agent for [Komodo](https://komo.do/) | x | |
@@ -65,8 +65,8 @@ Each package is one directory holding both distributions' packaging. To
 move it to a new upstream version:
 
 1. `sources`: the new tarball URL and the sha256 of the downloaded file
-   (HAProxy publishes it next to the tarball as `<name>.tar.gz.sha256`;
-   GitHub tag exports are hashed after download).
+   (HAProxy and OpenSSL publish it next to the tarball as
+   `<name>.tar.gz.sha256`; GitHub tag exports are hashed after download).
 2. `debian/changelog`: a new entry, `<upstream>-1` (`dch -v` or by hand).
 3. `PKGBUILD`: `pkgver`, `pkgrel=1`, the same hashes; then
    `makepkg --printsrcinfo > .SRCINFO`.

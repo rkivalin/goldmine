@@ -1,14 +1,14 @@
 #!/usr/bin/make -f
-# HAProxy linked statically against QuicTLS (unpacked into quictls/ from the
-# orig-quictls component tarball) and dynamically against Debian's PCRE2,
-# Lua 5.4 and libsystemd. Everything else is stock dh.
+# HAProxy linked statically against OpenSSL (unpacked into openssl/ from the
+# orig-openssl component tarball) and dynamically against Debian's PCRE2
+# and Lua 5.4. Everything else is stock dh.
 
 include /usr/share/dpkg/default.mk
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
 PKGDIR  = $(CURDIR)/debian/haproxy-quictls
-QUICTLS = $(CURDIR)/quictls/install
+OPENSSL = $(CURDIR)/openssl
 
 NUMJOBS = 1
 ifneq (,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
@@ -22,7 +22,7 @@ MAKEARGS = V=1 \
 	CFLAGS="$(CFLAGS) $(CPPFLAGS)" LDFLAGS="$(LDFLAGS)" \
 	USE_PCRE2=1 \
 	USE_LUA=1 LUA_INC=/usr/include/lua5.4 LUA_LIB_NAME=lua5.4 \
-	USE_QUIC=1 USE_OPENSSL=1 SSL_INC=$(QUICTLS)/include SSL_LIB=$(QUICTLS)/lib \
+	USE_QUIC=1 USE_OPENSSL=1 SSL_INC=$(OPENSSL)/include SSL_LIB=$(OPENSSL) \
 	USE_PROMEX=1 \
 	PREFIX=/usr
 
@@ -30,17 +30,14 @@ MAKEARGS = V=1 \
 	dh $@
 
 override_dh_auto_build:
-	cmake -S quictls -B quictls/build \
-	  -DCMAKE_BUILD_TYPE=Release \
-	  -DCMAKE_C_FLAGS="$(CFLAGS) $(CPPFLAGS)" \
-	  -DOPENSSL_NO_SHARED=ON -DOPENSSL_NO_APPS=ON \
-	  -DOPENSSL_NO_TESTS=ON -DOPENSSL_NO_DOC=ON
-	cmake --build quictls/build --parallel $(NUMJOBS)
-	# cmake install is broken upstream (no header rule); stage by hand
-	mkdir -p $(QUICTLS)/lib $(QUICTLS)/include
-	cp quictls/build/libcrypto.a quictls/build/libssl.a $(QUICTLS)/lib/
-	cp -r quictls/include/openssl $(QUICTLS)/include/
-	cp quictls/build/include/openssl/*.h $(QUICTLS)/include/openssl/
+	# Static libraries only, built in place; HAProxy links against the
+	# build tree. Nothing of OpenSSL is installed, so no --prefix: the
+	# default leaves the compiled-in OPENSSLDIR at /usr/local/ssl, where
+	# the QuicTLS builds had it and clear of the system's openssl.cnf,
+	# which is written for another OpenSSL.
+	cd openssl && ./Configure no-shared no-apps no-tests no-docs \
+	  CFLAGS="$(CFLAGS)" CPPFLAGS="$(CPPFLAGS)"
+	$(MAKE) -C openssl -j$(NUMJOBS) build_libs
 	$(MAKE) -j$(NUMJOBS) $(MAKEARGS)
 
 override_dh_auto_test:
@@ -51,7 +48,7 @@ override_dh_auto_install:
 	install -Dm644 debian/haproxy.default $(PKGDIR)/etc/default/haproxy
 
 override_dh_auto_clean:
-	rm -rf quictls/build quictls/install
+	[ ! -f openssl/Makefile ] || $(MAKE) -C openssl distclean
 	$(MAKE) clean
 
 override_dh_installsystemd:
