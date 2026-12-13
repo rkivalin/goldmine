@@ -287,15 +287,17 @@ drop_privileges() {
   exec setpriv --reuid="$uid" --regid="$gid" --clear-groups "$0" "$@"
 }
 
-# build_setup: throwaway work dir; Rust's toolchain and registry caches on
-# the persistent cache so a rebuild does not refetch the world (harmless for
-# other recipes; preset values win, for running natively: a rustup-managed
-# host wants RUSTUP_HOME=~/.rustup, an empty one has no toolchain).
+# build_setup: throwaway work dir; Rust's toolchain and registry caches and
+# npm's cache on the persistent cache so a rebuild does not refetch the world
+# (harmless for other recipes; preset values win, for running natively: a
+# rustup-managed host wants RUSTUP_HOME=~/.rustup, an empty one has no
+# toolchain).
 build_setup() {
   work=$( mktemp -d )
   trap 'rm -rf "$work"' EXIT
   CARGO_HOME=${CARGO_HOME:-$cache/cargo} RUSTUP_HOME=${RUSTUP_HOME:-$cache/rustup}
-  export CARGO_HOME RUSTUP_HOME
+  npm_config_cache=${npm_config_cache:-$cache/npm}
+  export CARGO_HOME RUSTUP_HOME npm_config_cache
 }
 
 # Extra arguments go to makepkg: -f to rebuild an existing version, -o to

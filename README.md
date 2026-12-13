@@ -10,6 +10,7 @@ Package recipes for the `goldmine` Arch and Debian repositories.
 | `ferrometer` | Lightweight telemetry collector: system metrics to OTLP, systemd journal to Loki | x | x |
 | `certforge` | ACME certificate manager with DANE and systemd integration | x | x |
 | `komodo-periphery` | Periphery agent for [Komodo](https://komo.do/) | x | |
+| `shelter` | Self-hosted OCI container registry | x | |
 
 Every package is built from pinned, hash-checked upstream sources in a
 clean chroot of the target distribution; nothing prebuilt is repackaged.
