@@ -1,6 +1,6 @@
 pkgbase = shelter
 	pkgdesc = Self-hosted OCI container registry on an S3-compatible object store and PostgreSQL
-	pkgver = 1.46
+	pkgver = 1.49
 	pkgrel = 1
 	url = https://github.com/rkivalin/shelter
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = shelter
 	options = !lto
 	options = !debug
 	backup = etc/shelter/config.toml
-	source = shelter-v1.46.tar.gz::https://github.com/rkivalin/shelter/archive/refs/tags/v1.46.tar.gz
-	sha256sums = 78215a569cfe44f95038575cf52bd594697ca32d09cd8501d7d2dd536173e16d
+	source = shelter-v1.49.tar.gz::https://github.com/rkivalin/shelter/archive/refs/tags/v1.49.tar.gz
+	sha256sums = 28450b36ebac0d7cd7c234cc3390a020bdcb947b2f5921f325761ed398f068c5
 
 pkgname = shelter

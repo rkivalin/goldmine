@@ -5,5 +5,5 @@
 # GitHub's export of the version tag; there is no release with a source
 # tarball. The content is fixed by the tag, the hash pins the bytes GitHub
 # served.
-shelter_url=https://github.com/rkivalin/shelter/archive/refs/tags/v1.46.tar.gz
-shelter_sha256=78215a569cfe44f95038575cf52bd594697ca32d09cd8501d7d2dd536173e16d
+shelter_url=https://github.com/rkivalin/shelter/archive/refs/tags/v1.49.tar.gz
+shelter_sha256=28450b36ebac0d7cd7c234cc3390a020bdcb947b2f5921f325761ed398f068c5
