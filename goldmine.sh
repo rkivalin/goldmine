@@ -15,8 +15,9 @@
 #                goldmine.sh repo push                      _work/repo -> bucket
 #
 # Everything the script writes lives under _work/ (git-ignored): cache/
-# (upstream tarballs in dist/, cargo/, rustup/, the distro package cache in
-# pkg/<distro>/), out/ (build results) and repo/ (the published tree).
+# (upstream tarballs in dist/, cargo/, rustup/, npm/, the distro package
+# cache in pkg/<distro>/), out/ (build results) and repo/ (the published
+# tree).
 #
 # `container build` binds this repo read-only at /build, _work/cache at
 # /cache, _work/out at /out, and runs `build` as root inside; that
@@ -26,7 +27,9 @@
 # whoever owns _work/ on the host. Both containers run under a private user
 # namespace (-U): root inside is an unprivileged uid on the host, and the
 # binds carry the idmap option so uids on them match the host's. The base
-# image is only changed by `container update`; run it now and then.
+# image is only changed by `container update`; run it now and then. The
+# exception is what the Debian chroot has beyond bookworm (rustup, Node,
+# pinned below): `container build` brings it to this script's pins first.
 #
 # Run as root (sudo), `repo` drops to the owner of _work/ the same way, so
 # the signing key comes from that user's keyring and repo/ stays theirs.
@@ -359,7 +362,7 @@ build_deb() {
   # upstream tree that ships its own debian/ (ferrometer does) must not
   # leak into ours, so drop it first instead of merging.
   rm -rf "$pkg-$upstream/debian"
-  cp -rL "$recipe/debian" "$pkg-$upstream/"
+  cp -RL "$recipe/debian" "$pkg-$upstream/"
 
   cd "$pkg-$upstream"
   dpkg-buildpackage --unsigned-source --unsigned-changes --jobs=auto
@@ -609,6 +612,14 @@ deb_mirror=http://deb.debian.org/debian
 rustup_version=1.29.1
 rustup_sha256_x86_64=dda7234360b7f578ca8b0ddcb80145646fa61a67c1720a5abc7051b35c9fcb71
 rustup_sha256_aarch64=15f6e4ce9f583b929c996c91562bad6d4454f3281de858b02cdfdef615fac433
+# Node for the Debian container: bookworm packages Node 18, shelter's UI
+# needs 24 or later. The official linux build from nodejs.org, in the line
+# shelter's release build uses; the hashes are those of the version's
+# SHASUMS256.txt. Unpacked under /usr/local/lib/nodejs with node, npm and
+# npx linked into /usr/local/bin; npm's cache is on /cache (build_setup).
+node_version=24.24.0
+node_sha256_x86_64=dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937
+node_sha256_aarch64=b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8
 
 # container_dir DISTRO: the machine's root directory.
 container_dir() { printf '%s/%s-builder\n' "$machines" "$1"; }
@@ -624,6 +635,7 @@ container_run() {
 
 # install_rustup DIR: pinned rustup into DIR/usr/local/bin with the cargo
 # and rustc proxies, for the host's architecture (the chroot is native).
+# Fetched only when the binary there is not the pinned one.
 install_rustup() {
   local arch sum bin
   arch=$( uname -m )
@@ -636,16 +648,78 @@ install_rustup() {
       ;;
   esac
   bin=$1/usr/local/bin/rustup
-  curl -fsSL --retry 3 -o "$bin.part" \
-    "https://static.rust-lang.org/rustup/archive/$rustup_version/$arch-unknown-linux-gnu/rustup-init"
-  if [ "$( sha256sum "$bin.part" | cut -d' ' -f1 )" != "$sum" ]; then
-    echo "rustup-init $rustup_version ($arch): hash mismatch" >&2
-    exit 1
+  if [ ! -f "$bin" ] || [ "$( sha256sum "$bin" | cut -d' ' -f1 )" != "$sum" ]; then
+    curl -fsSL --retry 3 -o "$bin.part" \
+      "https://static.rust-lang.org/rustup/archive/$rustup_version/$arch-unknown-linux-gnu/rustup-init"
+    if [ "$( sha256sum "$bin.part" | cut -d' ' -f1 )" != "$sum" ]; then
+      echo "rustup-init $rustup_version ($arch): hash mismatch" >&2
+      exit 1
+    fi
+    chmod 755 "$bin.part"
+    mv "$bin.part" "$bin"
   fi
-  chmod 755 "$bin.part"
-  mv "$bin.part" "$bin"
   ln -f "$bin" "$1/usr/local/bin/cargo"
   ln -f "$bin" "$1/usr/local/bin/rustc"
+}
+
+# install_node DIR: pinned Node into DIR/usr/local/lib/nodejs/<name>, with
+# node, npm and npx linked into DIR/usr/local/bin, for the host's
+# architecture. Fetched only when that directory is missing; it is unpacked
+# under another name and renamed when whole, so one that exists is
+# complete. Other versions there (an earlier pin) are removed.
+install_node() {
+  local arch sum lib name bin old
+  case $( uname -m ) in
+    x86_64 )  arch=x64 sum=$node_sha256_x86_64 ;;
+    aarch64 ) arch=arm64 sum=$node_sha256_aarch64 ;;
+    * )
+      echo "no Node hash for $( uname -m )" >&2
+      exit 1
+      ;;
+  esac
+  lib=$1/usr/local/lib/nodejs
+  name=node-v$node_version-linux-$arch
+  mkdir -p "$lib"
+  if [ ! -d "$lib/$name" ]; then
+    rm -rf "$lib/$name.part"
+    curl -fsSL --retry 3 -o "$lib/$name.tar.gz" "https://nodejs.org/dist/v$node_version/$name.tar.gz"
+    if [ "$( sha256sum "$lib/$name.tar.gz" | cut -d' ' -f1 )" != "$sum" ]; then
+      echo "$name.tar.gz: hash mismatch" >&2
+      exit 1
+    fi
+    # The tarball names the uid that built it as owner; here root owns all.
+    mkdir "$lib/$name.part"
+    tar -xzf "$lib/$name.tar.gz" -C "$lib/$name.part" --strip-components=1 --no-same-owner
+    rm -f "$lib/$name.tar.gz"
+    mv "$lib/$name.part" "$lib/$name"
+  fi
+  # mkdir gave both the mode that root's umask leaves, and the build does
+  # not run as root.
+  chmod 755 "$lib" "$lib/$name"
+  for bin in node npm npx; do
+    ln -sfn "../lib/nodejs/$name/bin/$bin" "$1/usr/local/bin/$bin"
+  done
+  for old in "$lib"/node-v*; do
+    [ "$old" = "$lib/$name" ] || rm -rf "$old"
+  done
+}
+
+# deb_tools DIR: what the Debian chroot at DIR has beyond bookworm, at the
+# versions pinned above. Both steps skip what is already in place, so
+# `container build` runs this on every build: a chroot made before a pin
+# was added or bumped catches up without a `container update`. It runs as
+# root on the host, outside the container, so it refuses a chroot whose
+# /usr/local is reached through a symlink, which could lead out of DIR.
+deb_tools() {
+  local path
+  for path in "$1/usr" "$1/usr/local" "$1/usr/local/bin" "$1/usr/local/lib" "$1/usr/local/lib/nodejs"; do
+    if [ -L "$path" ]; then
+      echo "$path is a symlink: not writing through it" >&2
+      exit 1
+    fi
+  done
+  install_rustup "$1"
+  install_node "$1"
 }
 
 container_init() {
@@ -687,7 +761,7 @@ SOURCES
         apt-get update &&
         apt-get install -y --no-install-recommends curl ca-certificates lintian &&
         apt-get clean'
-      install_rustup "$dir"
+      deb_tools "$dir"
       ;;
   esac
   echo "$dir ready"
@@ -696,7 +770,10 @@ SOURCES
 container_update() {
   case $1 in
     arch ) container_run arch pacman -Syu --noconfirm ;;
-    deb )  container_run deb sh -c 'apt-get update && apt-get -y dist-upgrade && apt-get clean' ;;
+    deb )
+      container_run deb sh -c 'apt-get update && apt-get -y dist-upgrade && apt-get clean'
+      deb_tools "$( container_dir deb )"
+      ;;
   esac
 }
 
@@ -719,7 +796,11 @@ container_build() {
     deb )  pkgcache=/var/cache/apt/archives ;;
   esac
 
-  [ -d "$( container_dir "$distro" )" ] || container_init "$distro"
+  if [ ! -d "$( container_dir "$distro" )" ]; then
+    container_init "$distro"
+  elif [ "$distro" = deb ]; then
+    deb_tools "$( container_dir deb )"
+  fi
 
   work_dirs
   install -d "$work_root/cache/pkg/$distro"

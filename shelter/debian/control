@@ -1,0 +1,25 @@
+Source: shelter
+Section: admin
+Priority: optional
+Maintainer: Roman Kivalin <roman@shl.dev>
+# Also needs rustup and Node 24 or later, which bookworm does not package
+# (its Node is 18): goldmine.sh installs pinned builds of both into the
+# chroot (see debian/rules).
+Build-Depends:
+ debhelper-compat (= 13),
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/rkivalin/shelter
+
+Package: shelter
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Self-hosted OCI container registry
+ shelter serves the OCI Distribution Spec and the Docker Registry v2 API.
+ Blobs live in an S3-compatible object store and everything else in
+ PostgreSQL. People sign in through an OIDC provider or with access
+ tokens, machines use robot accounts, and permissions, visibility and
+ retention are set per namespace in a web UI embedded in the binary.
+ .
+ The hardened systemd unit is installed disabled, as the configuration in
+ /etc/shelter needs filling in first.

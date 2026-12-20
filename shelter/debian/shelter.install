@@ -1,0 +1,2 @@
+target/release/shelter usr/bin
+examples/config.toml etc/shelter

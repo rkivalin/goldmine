@@ -1,0 +1,12 @@
+shelter (1.52-1) stable; urgency=medium
+
+  * shelter 1.52, as a dh-based source package from the release tag, in
+    place of the nFPM-built .deb attached to the GitHub release. As there,
+    the unit is installed disabled and not started, as the configuration
+    needs filling in first, restarted after an upgrade if it runs and
+    stopped on remove.
+  * Build with the rustup stable toolchain and Node 24 from nodejs.org:
+    bookworm's rustc is far below the locked crates' MSRV and its Node 18
+    below the UI's 24. goldmine.sh pins rustup and Node.
+
+ -- Roman Kivalin <roman@shl.dev>  Sun, 20 Dec 2026 19:43:03 +0100

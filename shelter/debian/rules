@@ -1,0 +1,56 @@
+#!/usr/bin/make -f
+# Rust build with the rustup stable toolchain, the UI with Node 24:
+# bookworm's rustc 1.63 is far below the crates' MSRV and its Node 18 below
+# the UI's, and it packages neither rustup nor a newer Node. goldmine.sh
+# puts a pinned rustup (with cargo/rustc proxies) and a pinned Node (node,
+# npm, npx) in the chroot's /usr/local/bin, and points $RUSTUP_HOME,
+# $CARGO_HOME and npm's cache at the persistent cache, where the toolchain
+# is installed on first use.
+# No upstream build system, so dh_auto_* are no-ops and the overrides do
+# the work, as the PKGBUILD does; files are placed by dh_install
+# (shelter.install), the unit by dh_installsystemd.
+
+include /usr/share/dpkg/default.mk
+
+export RUSTUP_TOOLCHAIN = stable
+# The query macros check against the metadata in .sqlx, never a database.
+export SQLX_OFFLINE = true
+# The release version that --version and the metrics report.
+export SHELTER_VERSION = $(DEB_VERSION_UPSTREAM)
+
+%:
+	dh $@
+
+# The UI's packages, pinned by ui/package-lock.json; ui/.npmrc has
+# engine-strict, so npm refuses a Node older than the UI's 24.
+override_dh_auto_configure:
+	@command -v rustup >/dev/null || { echo 'rustup missing: goldmine.sh container init deb installs it' >&2; exit 1; }
+	@command -v npm >/dev/null || { echo 'Node missing: goldmine.sh container update deb installs it' >&2; exit 1; }
+	rustup toolchain install $(RUSTUP_TOOLCHAIN) --profile minimal --no-self-update
+	cargo --version && rustc --version && node --version && npm --version
+	cd ui && npm ci
+
+# The binary embeds the UI: build.rs refuses a release build without it.
+override_dh_auto_build:
+	cd ui && npm run build
+	cargo build --release --locked
+
+# The integration tests want PostgreSQL and an object store.
+override_dh_auto_test:
+	cargo test --release --locked --lib --bins
+
+override_dh_auto_clean:
+	rm -rf target ui/build ui/node_modules ui/.svelte-kit
+
+# The unit goes through debian/shelter.service, which dh_installsystemd
+# installs itself: bookworm's debhelper 13.11 ignores units placed under
+# usr/lib/systemd/system by dh_install (lib/systemd/system was its path).
+# Installed disabled and not started, as the configuration needs filling in
+# first, and restarted after an upgrade if it runs, as the upstream .deb
+# does. --no-start alone would also turn off the restart after an upgrade
+# and stop the service before one instead, so --restart-after-upgrade
+# brings it back (a try-restart); the stop on remove that --no-start drops
+# is in shelter.prerm.
+override_dh_installsystemd:
+	cp examples/shelter.service debian/
+	dh_installsystemd --no-enable --no-start --restart-after-upgrade
