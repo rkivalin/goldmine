@@ -9,6 +9,7 @@ Package recipes for the `goldmine` Arch and Debian repositories.
 | `haproxy-quictls` | HAProxy with QUIC/HTTP3 and post-quantum (ML-KEM hybrid) key exchange via a statically linked OpenSSL 3.5, Lua scripting, PCRE2 and Prometheus metrics, with a hardened systemd unit. The name predates the move from QuicTLS to OpenSSL | x | x |
 | `ferrometer` | Lightweight telemetry collector: system metrics to OTLP, systemd journal to Loki | x | x |
 | `certforge` | ACME certificate manager with DANE and systemd integration | x | x |
+| `dnsforge` | Declarative DNS zone manager with Rhai scripting, over zone transfers and dynamic updates | x | |
 | `komodo-periphery` | Periphery agent for [Komodo](https://komo.do/) | x | |
 | `shelter` | Self-hosted OCI container registry | x | x |
 

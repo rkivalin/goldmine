@@ -1,0 +1,17 @@
+pkgbase = dnsforge
+	pkgdesc = Declarative DNS zone manager with Rhai scripting
+	pkgver = 0.4.0
+	pkgrel = 2
+	url = https://github.com/rkivalin/dnsforge
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = rust
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	options = !debug
+	source = dnsforge-v0.4.0.tar.gz::https://github.com/rkivalin/dnsforge/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 73c25191f76d6a669fc4af03423bb2467b915400eafca157241273633a26ca7f
+
+pkgname = dnsforge

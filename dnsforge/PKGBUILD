@@ -1,0 +1,37 @@
+# Maintainer: Roman Kivalin <roman@shl.dev>
+# Pin and hash mirror ./sources; bump both together.
+pkgname=dnsforge
+pkgver=0.4.0
+pkgrel=2
+pkgdesc='Declarative DNS zone manager with Rhai scripting'
+arch=('x86_64' 'aarch64')
+url='https://github.com/rkivalin/dnsforge'
+license=('MIT')
+depends=('glibc' 'libgcc')
+makedepends=('rust')
+# The release profile does its own LTO and stripping; makepkg's -flto would
+# leak into ring's C objects, and there are no debug symbols to split out.
+options=(!lto !debug)
+source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('73c25191f76d6a669fc4af03423bb2467b915400eafca157241273633a26ca7f')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  cargo fetch --locked --target "$( rustc -vV | sed -n 's/host: //p' )"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/dnsforge "$pkgdir/usr/bin/dnsforge"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
