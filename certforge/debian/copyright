@@ -1,14 +1,14 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: certforge
-Upstream-Contact: Roman Kivalin <roman@shl.dev>
+Upstream-Contact: Roman Kivalin <roman@kivalin.dev>
 Source: https://github.com/rkivalin/certforge
 
 Files: *
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 Files: debian/*
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 License: MIT

@@ -1,14 +1,14 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: shelter
-Upstream-Contact: Roman Kivalin <roman@shl.dev>
+Upstream-Contact: Roman Kivalin <roman@kivalin.dev>
 Source: https://github.com/rkivalin/shelter
 
 Files: *
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 Files: debian/*
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 License: MIT

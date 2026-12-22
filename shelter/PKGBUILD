@@ -1,4 +1,4 @@
-# Maintainer: Roman Kivalin <roman@shl.dev>
+# Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pin and hash mirror ./sources; bump both together.
 pkgname=shelter
 pkgver=1.68

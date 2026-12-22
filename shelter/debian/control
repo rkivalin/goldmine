@@ -1,7 +1,7 @@
 Source: shelter
 Section: admin
 Priority: optional
-Maintainer: Roman Kivalin <roman@shl.dev>
+Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Also needs rustup and Node 24 or later, which bookworm does not package
 # (its Node is 18): goldmine.sh installs pinned builds of both into the
 # chroot (see debian/rules).

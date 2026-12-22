@@ -1,4 +1,4 @@
-# Maintainer: Roman Kivalin <roman@shl.dev>
+# Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Derived from the AUR package by MartorSkull <livemartor@gmail.com>.
 # Pin and hash mirror ../sources; bump both together.
 pkgname=komodo-periphery

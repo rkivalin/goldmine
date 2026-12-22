@@ -1,7 +1,7 @@
 Source: haproxy-quictls
 Section: net
 Priority: optional
-Maintainer: Roman Kivalin <roman@shl.dev>
+Maintainer: Roman Kivalin <roman@kivalin.dev>
 Build-Depends:
  debhelper-compat (= 13),
  liblua5.4-dev,

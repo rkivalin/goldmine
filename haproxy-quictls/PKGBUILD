@@ -1,4 +1,4 @@
-# Maintainer: Roman Kivalin <roman@shl.dev>
+# Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pins and hashes mirror ../sources (Debian side); bump both together.
 pkgname=haproxy-quictls
 pkgver=3.4.9

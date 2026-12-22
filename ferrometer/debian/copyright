@@ -1,10 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: ferrometer
-Upstream-Contact: Roman Kivalin <roman@shl.dev>
+Upstream-Contact: Roman Kivalin <roman@kivalin.dev>
 Source: https://github.com/rkivalin/ferrometer
 
 Files: *
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 Files: proto/*
@@ -12,7 +12,7 @@ Copyright: 2019 OpenTelemetry Authors
 License: Apache-2.0
 
 Files: debian/*
-Copyright: 2026 Roman Kivalin <roman@shl.dev>
+Copyright: 2026 Roman Kivalin <roman@kivalin.dev>
 License: MIT
 
 License: MIT
