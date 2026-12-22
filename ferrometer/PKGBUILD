@@ -2,11 +2,11 @@
 # Pin and hash mirror ../sources (Debian side); bump both together.
 pkgname=ferrometer
 pkgver=1.98
-pkgrel=1
+pkgrel=2
 pkgdesc='Lightweight telemetry collector: system metrics to OTLP, journald to Loki'
 arch=('x86_64' 'aarch64')
 url='https://github.com/rkivalin/ferrometer'
-license=('MIT')
+license=('MIT AND Apache-2.0')
 depends=('glibc' 'libgcc' 'systemd-libs')
 makedepends=('rust' 'protobuf' 'pkgconf')
 backup=('etc/ferrometer/config.toml')
@@ -40,4 +40,6 @@ package() {
   install -Dm644 examples/ferrometer.service "$pkgdir/usr/lib/systemd/system/ferrometer.service"
   install -Dm644 examples/config.toml "$pkgdir/etc/ferrometer/config.toml"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # The binary contains code generated from OpenTelemetry's protocol definitions.
+  install -Dm644 proto/opentelemetry/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-opentelemetry-proto"
 }

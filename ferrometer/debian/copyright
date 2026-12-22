@@ -8,7 +8,7 @@ Copyright: 2026 Roman Kivalin <roman@shl.dev>
 License: MIT
 
 Files: proto/*
-Copyright: 2019-2026 The OpenTelemetry Authors
+Copyright: 2019 OpenTelemetry Authors
 License: Apache-2.0
 
 Files: debian/*

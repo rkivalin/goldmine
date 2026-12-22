@@ -1,0 +1,11 @@
+#!/bin/sh
+# Stops the service when the package is removed, as the upstream .deb does.
+# dh_installsystemd writes this step only for units it may start, and
+# debian/rules passes it --no-start.
+set -e
+
+if [ -z "${DPKG_ROOT:-}" ] && [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+	deb-systemd-invoke stop ferrometer.service >/dev/null || true
+fi
+
+#DEBHELPER#

@@ -35,6 +35,12 @@ override_dh_auto_clean:
 # installs itself: bookworm's debhelper 13.11 ignores units placed under
 # usr/lib/systemd/system by dh_install (lib/systemd/system was its path),
 # and 0.5.0-2 shipped without enable/start/restart scripts because of it.
+# Installed disabled and not started, as the configuration needs filling in
+# first, and restarted after an upgrade if it runs, as the upstream .deb
+# does. --no-start alone would also turn off the restart after an upgrade
+# and stop the service before one instead, so --restart-after-upgrade
+# brings it back (a try-restart); the stop on remove that --no-start drops
+# is in ferrometer.prerm.
 override_dh_installsystemd:
 	cp examples/ferrometer.service debian/
-	dh_installsystemd
+	dh_installsystemd --no-enable --no-start --restart-after-upgrade
