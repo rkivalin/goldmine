@@ -11,6 +11,8 @@
 include /usr/share/dpkg/default.mk
 
 export RUSTUP_TOOLCHAIN = stable
+# The release version that --version and ${version} in the configuration give.
+export FERROMETER_VERSION = $(DEB_VERSION_UPSTREAM)
 
 %:
 	dh $@

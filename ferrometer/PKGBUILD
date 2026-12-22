@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@shl.dev>
 # Pin and hash mirror ../sources (Debian side); bump both together.
 pkgname=ferrometer
-pkgver=0.6.0
+pkgver=1.98
 pkgrel=1
 pkgdesc='Lightweight telemetry collector: system metrics to OTLP, journald to Loki'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,10 @@ backup=('etc/ferrometer/config.toml')
 # leak into ring's C objects, and there are no debug symbols to split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('451ac1080d5dde183bdb4e61f25d744b8c8e81cbf4e47364634ab0e731564bc1')
+sha256sums=('21583f184d1c80c2e2c56b9228ab6b5d754705b92474afa58f6e8943aef61129')
+
+# The release version that --version and ${version} in the configuration give.
+export FERROMETER_VERSION=$pkgver
 
 prepare() {
   cd "$pkgname-$pkgver"
