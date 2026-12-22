@@ -22,7 +22,7 @@ Debian packages are built on bookworm and run on it and anything newer.
 Both repositories are signed with the same key:
 
 ```
-72E36E2428FA0F83BD2B4A0B3602E340EC677D90  Roman Kivalin (goldmine repository) <roman@shl.dev>
+72E36E2428FA0F83BD2B4A0B3602E340EC677D90  Roman Kivalin (goldmine repository) <roman@kivalin.dev>
 ```
 
 It is on `keyserver.ubuntu.com` and in this repository as `goldmine.asc`.
