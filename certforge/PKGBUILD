@@ -1,8 +1,8 @@
 # Maintainer: Roman Kivalin <roman@shl.dev>
 # Pin and hash mirror ../sources (Debian side); bump both together.
 pkgname=certforge
-pkgver=0.10.0
-pkgrel=2
+pkgver=1.91
+pkgrel=1
 pkgdesc='ACME certificate manager with DANE and systemd integration'
 arch=('x86_64' 'aarch64')
 url='https://github.com/rkivalin/certforge'
@@ -14,7 +14,10 @@ backup=('etc/certforge/config.toml')
 # leak into ring's C objects, and there are no debug symbols to split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('565da3e6b92b1fe9dc429ed021519b1197ad773e76ebd4b0dd88a01cc813692f')
+sha256sums=('e3b8c15382cd30e5bc13e626572eeaa83fba0b9fac4b55629da86cf72853964c')
+
+# The release version that --version gives.
+export CERTFORGE_VERSION=$pkgver
 
 prepare() {
   cd "$pkgname-$pkgver"

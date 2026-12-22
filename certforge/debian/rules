@@ -11,6 +11,8 @@
 include /usr/share/dpkg/default.mk
 
 export RUSTUP_TOOLCHAIN = stable
+# The release version that --version gives.
+export CERTFORGE_VERSION = $(DEB_VERSION_UPSTREAM)
 
 PKGDIR = $(CURDIR)/debian/certforge
 
@@ -34,12 +36,17 @@ override_dh_auto_clean:
 # Units go through debian/<pkg>.{service,timer}, which dh_installsystemd
 # installs itself: bookworm's debhelper 13.11 ignores units placed under
 # usr/lib/systemd/system by dh_install (lib/systemd/system was its path).
-# The timer is what runs; the service is a oneshot it triggers, and must
-# not be started by the package (that would run a renewal mid-install).
+# As the upstream .deb does, a first install leaves the timer disabled and
+# stopped, since the configuration needs filling in first: the start that
+# the postinst asks for passes over a disabled unit. An upgrade restarts
+# the timer if it is enabled or runs. The service is a oneshot that the
+# timer triggers, a renewal, and the package never starts or stops it, so
+# one in progress runs to its end: --no-start alone would make the preinst
+# of an upgrade stop it, which --no-stop-on-upgrade turns off.
 override_dh_installsystemd:
 	cp examples/certforge.service examples/certforge.timer debian/
-	dh_installsystemd --no-start --no-enable certforge.service
-	dh_installsystemd certforge.timer
+	dh_installsystemd --no-enable --no-start --no-stop-on-upgrade certforge.service
+	dh_installsystemd --no-enable certforge.timer
 
 # dh_fixperms normalises directories to 755; the certs and state dirs are
 # private to root.
