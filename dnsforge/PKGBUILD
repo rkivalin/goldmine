@@ -1,8 +1,8 @@
 # Maintainer: Roman Kivalin <roman@shl.dev>
 # Pin and hash mirror ./sources; bump both together.
 pkgname=dnsforge
-pkgver=0.4.0
-pkgrel=2
+pkgver=1.68
+pkgrel=1
 pkgdesc='Declarative DNS zone manager with Rhai scripting'
 arch=('x86_64' 'aarch64')
 url='https://github.com/rkivalin/dnsforge'
@@ -13,7 +13,10 @@ makedepends=('rust')
 # leak into ring's C objects, and there are no debug symbols to split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('73c25191f76d6a669fc4af03423bb2467b915400eafca157241273633a26ca7f')
+sha256sums=('ebaa8b2ed772f6a6f1101d94fb3b84d75e2ca80b62f7540166ef837d9438abdf')
+
+# The release version that --version gives.
+export DNSFORGE_VERSION=$pkgver
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -33,5 +36,6 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   install -Dm755 target/release/dnsforge "$pkgdir/usr/bin/dnsforge"
+  install -Dm644 examples/example.rhai "$pkgdir/usr/share/doc/$pkgname/examples/example.rhai"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

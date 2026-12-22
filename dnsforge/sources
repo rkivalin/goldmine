@@ -4,5 +4,5 @@
 #
 # GitHub's export of the release tag. The content is fixed by the tag, the
 # hash pins the bytes GitHub served.
-dnsforge_url=https://github.com/rkivalin/dnsforge/archive/refs/tags/v0.4.0.tar.gz
-dnsforge_sha256=73c25191f76d6a669fc4af03423bb2467b915400eafca157241273633a26ca7f
+dnsforge_url=https://github.com/rkivalin/dnsforge/archive/refs/tags/v1.68.tar.gz
+dnsforge_sha256=ebaa8b2ed772f6a6f1101d94fb3b84d75e2ca80b62f7540166ef837d9438abdf
