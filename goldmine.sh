@@ -609,9 +609,9 @@ deb_mirror=http://deb.debian.org/debian
 # rustup binary; installed as /usr/local/bin/rustup with cargo and rustc
 # hardlinks it acts as their proxy, and the toolchains it installs land in
 # $RUSTUP_HOME, which the builds point at /cache.
-rustup_version=1.29.1
-rustup_sha256_x86_64=dda7234360b7f578ca8b0ddcb80145646fa61a67c1720a5abc7051b35c9fcb71
-rustup_sha256_aarch64=15f6e4ce9f583b929c996c91562bad6d4454f3281de858b02cdfdef615fac433
+rustup_version=1.29.4
+rustup_sha256_x86_64=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+rustup_sha256_aarch64=62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125
 # Node for the Debian container: bookworm packages Node 18, shelter's UI
 # needs 24 or later. The official linux build from nodejs.org, in the line
 # shelter's release build uses; the hashes are those of the version's
