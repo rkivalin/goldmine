@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pins and hashes mirror ../sources (Debian side); bump both together.
 pkgname=haproxy-quictls
-pkgver=3.4.9
+pkgver=3.4.11
 pkgrel=1
 _openssl_ver=3.5.10
 pkgdesc='HAProxy with QUIC/HTTP3 and ML-KEM key exchange via a static OpenSSL 3.5, Lua scripting, Prometheus metrics'
@@ -21,7 +21,7 @@ source=(
   'haproxy.sysusers'
 )
 sha256sums=(
-  '896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320'
+  '1aa2b702e4a8a9ee59840cfc93ee267df0184b8d8405807c54795ef91972efb7'
   '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03'
   '0ba7882a58dee058364ef2e81daddea88ed84a0bc257af1601707cf6de50dd0d'
   'de0f389ee7b49b2db61a7e648851930a5a093e052e12564c54efa8d15c0537d9'
