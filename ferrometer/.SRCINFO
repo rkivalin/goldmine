@@ -1,7 +1,7 @@
 pkgbase = ferrometer
 	pkgdesc = Lightweight telemetry collector: system metrics to OTLP, journald to Loki
-	pkgver = 1.98
-	pkgrel = 2
+	pkgver = 1.109
+	pkgrel = 1
 	url = https://github.com/rkivalin/ferrometer
 	arch = x86_64
 	arch = aarch64
@@ -15,7 +15,7 @@ pkgbase = ferrometer
 	options = !lto
 	options = !debug
 	backup = etc/ferrometer/config.toml
-	source = ferrometer-v1.98.tar.gz::https://github.com/rkivalin/ferrometer/archive/refs/tags/v1.98.tar.gz
-	sha256sums = 21583f184d1c80c2e2c56b9228ab6b5d754705b92474afa58f6e8943aef61129
+	source = ferrometer-v1.109.tar.gz::https://github.com/rkivalin/ferrometer/archive/refs/tags/v1.109.tar.gz
+	sha256sums = 87c350acac4122132ac3add482ad24a4a2dac0ee575c4beba775219bf91950de
 
 pkgname = ferrometer

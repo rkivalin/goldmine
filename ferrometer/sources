@@ -7,5 +7,5 @@
 # with quictls: the content is fixed by the tag, the hash pins the bytes
 # GitHub served, and a change in GitHub's archive compression would fail
 # the hash check loudly.
-ferrometer_url=https://github.com/rkivalin/ferrometer/archive/refs/tags/v1.98.tar.gz
-ferrometer_sha256=21583f184d1c80c2e2c56b9228ab6b5d754705b92474afa58f6e8943aef61129
+ferrometer_url=https://github.com/rkivalin/ferrometer/archive/refs/tags/v1.109.tar.gz
+ferrometer_sha256=87c350acac4122132ac3add482ad24a4a2dac0ee575c4beba775219bf91950de
