@@ -1,3 +1,9 @@
+certforge (1.107-1) stable; urgency=medium
+
+  * certforge 1.107.
+
+ -- Roman Kivalin <roman@kivalin.dev>  Thu, 24 Dec 2026 11:44:31 +0100
+
 certforge (1.91-1) stable; urgency=medium
 
   * certforge 1.91. Read "1.N, from 0.x" in upstream's doc/upgrading.md

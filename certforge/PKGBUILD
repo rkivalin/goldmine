@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pin and hash mirror ../sources (Debian side); bump both together.
 pkgname=certforge
-pkgver=1.91
+pkgver=1.107
 pkgrel=1
 pkgdesc='ACME certificate manager with DANE and systemd integration'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ backup=('etc/certforge/config.toml')
 # leak into aws-lc's C objects, and there are no debug symbols to split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e3b8c15382cd30e5bc13e626572eeaa83fba0b9fac4b55629da86cf72853964c')
+sha256sums=('39316757164f57e50a84b9e84fb13c222753eea94695f6066416eb9d39659456')
 
 # The release version that --version gives.
 export CERTFORGE_VERSION=$pkgver
