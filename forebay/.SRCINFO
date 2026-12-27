@@ -1,6 +1,6 @@
 pkgbase = forebay
 	pkgdesc = Caching reverse proxy with a cache on disk, behind a front proxy that terminates TLS (prototype)
-	pkgver = 0.148
+	pkgver = 0.154
 	pkgrel = 1
 	url = https://github.com/rkivalin/forebay
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = forebay
 	depends = glibc
 	depends = libgcc
 	options = !debug
-	source = forebay-v0.148.tar.gz::https://github.com/rkivalin/forebay/archive/refs/tags/v0.148.tar.gz
-	sha256sums = e7e8561bb66aacfd72afdc7dbb3978df2a99d3f89511b5d03fc47e48787eb729
+	source = forebay-v0.154.tar.gz::https://github.com/rkivalin/forebay/archive/refs/tags/v0.154.tar.gz
+	sha256sums = ed920734a66afa904cca413521fdd1378d09cfa08bc3c03b3bc2cf1ddb399e40
 
 pkgname = forebay
