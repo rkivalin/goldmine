@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pin and hash mirror ../sources (Debian side); bump both together.
 pkgname=ferrometer
-pkgver=1.109
+pkgver=1.143
 pkgrel=1
 pkgdesc='Lightweight telemetry collector: system metrics to OTLP, journald to Loki'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ backup=('etc/ferrometer/config.toml')
 # leak into aws-lc's C objects, and there are no debug symbols to split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('87c350acac4122132ac3add482ad24a4a2dac0ee575c4beba775219bf91950de')
+sha256sums=('4ffb1faf2da01395a8d29684bb605868e90679ce33d352b13589ef50f98e6e69')
 
 # The release version that --version and ${version} in the configuration give.
 export FERROMETER_VERSION=$pkgver
