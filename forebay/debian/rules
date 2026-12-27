@@ -7,7 +7,7 @@
 # No upstream build system, so dh_auto_* are no-ops and the overrides do
 # the work; files are placed by dh_install (forebay.install), the directory
 # of the configuration by dh_installdirs (forebay.dirs), the user by
-# dh_installsysusers, the unit by dh_installsystemd.
+# dh_installsysusers, the units by dh_installsystemd.
 
 include /usr/share/dpkg/default.mk
 
@@ -47,14 +47,26 @@ override_dh_installsysusers:
 	cp examples/forebay.sysusers debian/
 	dh_installsysusers
 
-# The unit goes through debian/forebay.service, which dh_installsystemd
-# installs itself: bookworm's debhelper 13.11 ignores units placed under
-# usr/lib/systemd/system by dh_install (lib/systemd/system was its path).
-# Installed disabled and not started, as there is no configuration until one
-# is written, and restarted after an upgrade if it runs. --no-start alone
+# The units go through debian/forebay.service and debian/forebay.socket, which
+# dh_installsystemd installs itself: bookworm's debhelper 13.11 ignores units
+# placed under usr/lib/systemd/system by dh_install (lib/systemd/system was
+# its path). Both are installed disabled and not started, as there is no
+# configuration until one is written, and an enabled socket unit would start
+# forebay without one at the first connection.
+#
+# The service is restarted after an upgrade if it runs. --no-start alone
 # would also turn off the restart after an upgrade and stop the service
 # before one instead, so --restart-after-upgrade brings it back (a
-# try-restart); the stop on remove that --no-start drops is in forebay.prerm.
+# try-restart).
+#
+# The socket unit is left alone by an upgrade, so it has a call of its own
+# with --no-stop-on-upgrade, which turns off that stop and brings back no
+# restart. Where the unit is in use, systemd holds the address while forebay
+# restarts, and a restart of the unit would close it for a moment. systemd
+# also refuses to start a socket unit whose service runs.
+#
+# The stop on remove that --no-start drops is in forebay.prerm, for both.
 override_dh_installsystemd:
-	cp examples/forebay.service debian/
-	dh_installsystemd --no-enable --no-start --restart-after-upgrade
+	cp examples/forebay.service examples/forebay.socket debian/
+	dh_installsystemd --no-enable --no-start --restart-after-upgrade forebay.service
+	dh_installsystemd --no-enable --no-start --no-stop-on-upgrade forebay.socket
