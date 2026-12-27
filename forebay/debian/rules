@@ -1,0 +1,60 @@
+#!/usr/bin/make -f
+# Rust build with the rustup stable toolchain: bookworm's rustc 1.63 is far
+# below the crates' MSRV and bookworm has no rustup package, so goldmine.sh
+# puts a pinned rustup (with cargo/rustc proxies) in the chroot's
+# /usr/local/bin and points $RUSTUP_HOME and $CARGO_HOME at the persistent
+# cache, where the toolchain is installed on first use.
+# No upstream build system, so dh_auto_* are no-ops and the overrides do
+# the work; files are placed by dh_install (forebay.install), the directory
+# of the configuration by dh_installdirs (forebay.dirs), the user by
+# dh_installsysusers, the unit by dh_installsystemd.
+
+include /usr/share/dpkg/default.mk
+
+export RUSTUP_TOOLCHAIN = stable
+# The release version that --version gives.
+export FOREBAY_VERSION = $(DEB_VERSION_UPSTREAM)
+
+# bookworm's debhelper 13.11 leaves dh_installsysusers out of the sequence at
+# compat 13, and the package would have no user.
+%:
+	dh $@ --with installsysusers
+
+override_dh_auto_configure:
+	@command -v rustup >/dev/null || { echo 'rustup missing: goldmine.sh container init deb installs it' >&2; exit 1; }
+	rustup toolchain install $(RUSTUP_TOOLCHAIN) --profile minimal --no-self-update
+	cargo --version && rustc --version
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+# Not with --release: cargo would then build the binary again, with the tokio
+# features that only the tests ask for, and leave that one in target/release
+# to be packaged. The chroot has no proxy for rustdoc, which cargo runs for
+# the tests in the docs, so RUSTDOC names the toolchain's own.
+override_dh_auto_test:
+	RUSTDOC=$$(rustup which rustdoc) cargo test --locked
+	@version=$$(target/release/forebay --version); \
+	if [ "$$version" != "forebay $(DEB_VERSION_UPSTREAM)" ]; then \
+	  echo "target/release/forebay --version says '$$version', expected 'forebay $(DEB_VERSION_UPSTREAM)'" >&2; \
+	  exit 1; \
+	fi
+
+override_dh_auto_clean:
+	rm -rf target
+
+override_dh_installsysusers:
+	cp examples/forebay.sysusers debian/
+	dh_installsysusers
+
+# The unit goes through debian/forebay.service, which dh_installsystemd
+# installs itself: bookworm's debhelper 13.11 ignores units placed under
+# usr/lib/systemd/system by dh_install (lib/systemd/system was its path).
+# Installed disabled and not started, as there is no configuration until one
+# is written, and restarted after an upgrade if it runs. --no-start alone
+# would also turn off the restart after an upgrade and stop the service
+# before one instead, so --restart-after-upgrade brings it back (a
+# try-restart); the stop on remove that --no-start drops is in forebay.prerm.
+override_dh_installsystemd:
+	cp examples/forebay.service debian/
+	dh_installsystemd --no-enable --no-start --restart-after-upgrade

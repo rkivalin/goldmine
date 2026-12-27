@@ -12,6 +12,7 @@ Package recipes for the `goldmine` Arch and Debian repositories.
 | `dnsforge` | Declarative DNS zone manager with Rhai scripting, over zone transfers and dynamic updates | x | |
 | `komodo-periphery` | Periphery agent for [Komodo](https://komo.do/) | x | |
 | `shelter` | Self-hosted OCI container registry | x | x |
+| `forebay` | Caching reverse proxy with a cache on disk, behind a front proxy that terminates TLS. A prototype | x | x |
 
 Every package is built from pinned, hash-checked upstream sources in a
 clean chroot of the target distribution; nothing prebuilt is repackaged.

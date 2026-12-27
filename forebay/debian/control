@@ -1,0 +1,24 @@
+Source: forebay
+Section: httpd
+Priority: optional
+Maintainer: Roman Kivalin <roman@kivalin.dev>
+# Also needs rustup, which bookworm does not package: goldmine.sh container
+# init deb installs it into the chroot (see debian/rules).
+# libdebhelper-perl, which debhelper brings, has the installsysusers addon.
+Build-Depends:
+ debhelper-compat (= 13),
+ libdebhelper-perl,
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/rkivalin/forebay
+
+Package: forebay
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Caching reverse proxy with a cache on disk
+ forebay stands between a front proxy, which terminates TLS, and the
+ origins. It stores responses on disk as the origin's headers allow, serves
+ them from there, and keeps them across a restart. It is a prototype.
+ .
+ The hardened systemd unit is installed disabled, as there is no
+ configuration until one is written to /etc/forebay/forebay.toml.
