@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pin and hash mirror ./sources; bump both together.
 pkgname=shelter
-pkgver=1.125
+pkgver=1.159
 pkgrel=1
 pkgdesc='Self-hosted OCI container registry on an S3-compatible object store and PostgreSQL'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ backup=('etc/shelter/config.toml')
 # split out.
 options=(!lto !debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bbc52c992447fc38a09fb4a5c6850d67018bc0918fab1c506a539c0eab50e3e3')
+sha256sums=('87df5042c06041a9f5abe305b41894755b706d685e353134c6f346569dc7667e')
 
 # The query macros check against the metadata in .sqlx, never a database.
 export SQLX_OFFLINE=true
