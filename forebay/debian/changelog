@@ -1,3 +1,12 @@
+forebay (0.168-1) stable; urgency=medium
+
+  * forebay 0.168.
+  * Install the socket unit forebay.socket, disabled and not started. Where
+    it is enabled, systemd holds the address while forebay restarts. An
+    upgrade leaves it alone, and a removal stops it before the service.
+
+ -- Roman Kivalin <roman@kivalin.dev>  Mon, 28 Dec 2026 08:52:12 +0100
+
 forebay (0.157-1) stable; urgency=medium
 
   * forebay 0.157.
