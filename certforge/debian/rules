@@ -27,8 +27,11 @@ override_dh_auto_configure:
 override_dh_auto_build:
 	cargo build --release --locked
 
+# Not with --release: cargo would then build the binary again, with the
+# features that only the dev-dependencies ask for, and leave that one in
+# target/release to be packaged.
 override_dh_auto_test:
-	cargo test --release --locked
+	cargo test --locked
 
 override_dh_auto_clean:
 	rm -rf target

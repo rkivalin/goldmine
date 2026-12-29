@@ -31,7 +31,10 @@ build() {
 
 check() {
   cd "$pkgname-$pkgver"
-  cargo test --frozen --release
+  # Not with --release: cargo would then build the binary again, with the
+  # features that only the dev-dependencies ask for, and leave that one in
+  # target/release to be packaged.
+  cargo test --frozen
 }
 
 package() {
