@@ -1,7 +1,7 @@
 # Maintainer: Roman Kivalin <roman@kivalin.dev>
 # Pin and hash mirror ./sources; bump both together.
 pkgname=forebay
-pkgver=0.207
+pkgver=0.235
 pkgrel=1
 pkgdesc='Caching reverse proxy with a cache on disk, behind a front proxy that terminates TLS (prototype)'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('rust')
 # Debug packages are not published.
 options=(!debug)
 source=("$pkgname-v$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bda7a8ef195b788c22b2bc3e9b0db70979b1cae0ea34353382cba1d1abb18693')
+sha256sums=('26ccfee1fa34c5b97e0ec84fd0b94a4c772fb9f05c0abaca73705aabbdd2333c')
 
 # The release version that --version gives.
 export FOREBAY_VERSION=$pkgver

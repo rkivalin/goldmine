@@ -4,5 +4,5 @@
 #
 # GitHub's export of the release tag. The content is fixed by the tag, the
 # hash pins the bytes GitHub served.
-forebay_url=https://github.com/rkivalin/forebay/archive/refs/tags/v0.207.tar.gz
-forebay_sha256=bda7a8ef195b788c22b2bc3e9b0db70979b1cae0ea34353382cba1d1abb18693
+forebay_url=https://github.com/rkivalin/forebay/archive/refs/tags/v0.235.tar.gz
+forebay_sha256=26ccfee1fa34c5b97e0ec84fd0b94a4c772fb9f05c0abaca73705aabbdd2333c
