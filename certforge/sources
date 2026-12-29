@@ -5,5 +5,5 @@
 # GitHub's export of the release tag: what the release attaches is built
 # already, packages and archives of the binary. The content is fixed by the
 # tag, the hash pins the bytes GitHub served.
-certforge_url=https://github.com/rkivalin/certforge/archive/refs/tags/v1.107.tar.gz
-certforge_sha256=39316757164f57e50a84b9e84fb13c222753eea94695f6066416eb9d39659456
+certforge_url=https://github.com/rkivalin/certforge/archive/refs/tags/v1.142.tar.gz
+certforge_sha256=d4655ccfbba065d32ae97dd5bfb25eca53a08b8dbe7afcd8f0b24881fb17f0b1

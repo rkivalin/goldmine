@@ -1,6 +1,6 @@
 pkgbase = certforge
 	pkgdesc = ACME certificate manager with DANE and systemd integration
-	pkgver = 1.107
+	pkgver = 1.142
 	pkgrel = 1
 	url = https://github.com/rkivalin/certforge
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = certforge
 	options = !lto
 	options = !debug
 	backup = etc/certforge/config.toml
-	source = certforge-v1.107.tar.gz::https://github.com/rkivalin/certforge/archive/refs/tags/v1.107.tar.gz
-	sha256sums = 39316757164f57e50a84b9e84fb13c222753eea94695f6066416eb9d39659456
+	source = certforge-v1.142.tar.gz::https://github.com/rkivalin/certforge/archive/refs/tags/v1.142.tar.gz
+	sha256sums = d4655ccfbba065d32ae97dd5bfb25eca53a08b8dbe7afcd8f0b24881fb17f0b1
 
 pkgname = certforge
